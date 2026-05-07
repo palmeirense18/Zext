@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1080 1350" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <rect id="Prancheta1" x="0" y="0" width="1080" height="1350" style="fill:none;"/>
+    <g id="Prancheta11" serif:id="Prancheta1">
+        <g transform="matrix(5.049588,0,0,5.049588,-2281.194677,-6872.98883)">
+            <path d="M568,1483L593,1522L524,1522L524,1514L573,1451L526,1451L526,1442L586,1442L586,1449L537,1513L574,1513L561,1493L568,1483Z" style="fill:rgb(43,43,43);stroke:rgb(255,9,0);stroke-opacity:0;stroke-width:0.2px;"/>
+        </g>
+        <g transform="matrix(0.892982,0,0,0.892982,267.249293,556.318793)">
+            <g transform="matrix(153.565099,0,0,153.565099,466.483054,414)">
+            </g>
+            <text x="142px" y="414px" style="font-family:'Garet-Book', 'Garet';font-weight:300;font-size:153.565px;fill:rgb(85,85,85);">z<tspan x="220.318px 315.375px 398.914px " y="414px 414px 414px ">ext</tspan></text>
+        </g>
+    </g>
+</svg>
