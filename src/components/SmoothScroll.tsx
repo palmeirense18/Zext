@@ -15,10 +15,11 @@ export const SmoothScroll = ({ children }: { children: ReactNode }) => {
     ensureGsapPlugins();
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.8,
       easing,
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.8,
     });
 
     const onScroll = () => ScrollTrigger.update();

@@ -28,9 +28,9 @@ export const useHeroScrollTransition = ({
         scrollTrigger: {
           trigger: container,
           start: 'top top',
-          end: '+=80%',
+          end: '+=60%',
           pin: true,
-          scrub: 0.8,
+          scrub: 0.3,
           anticipatePin: 1,
         },
       });

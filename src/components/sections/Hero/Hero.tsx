@@ -6,7 +6,9 @@ import type * as THREE from 'three';
 import { useGPUTier } from '@/hooks/useGPUTier';
 import { useHeroScrollTransition } from '@/hooks/useHeroScrollTransition';
 import { useHeroTimeline } from '@/hooks/useHeroTimeline';
+import { useIsFinePointer } from '@/hooks/useIsFinePointer';
 import { useMouseParallax } from '@/hooks/useMouseParallax';
+import { useOrientationParallax } from '@/hooks/useOrientationParallax';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { HeroOverlay } from './HeroOverlay';
 
@@ -41,7 +43,10 @@ export const Hero = () => {
   const tier = useGPUTier();
   const reducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
-  const parallaxRef = useMouseParallax(!reducedMotion && !isMobile);
+  const isFinePointer = useIsFinePointer();
+  const mouseParallax = useMouseParallax(!reducedMotion && isFinePointer);
+  const orientationParallax = useOrientationParallax(!reducedMotion && !isFinePointer);
+  const parallaxRef = isFinePointer ? mouseParallax : orientationParallax;
 
   const [razorReady, setRazorReady] = useState(false);
 

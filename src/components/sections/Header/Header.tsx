@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { SoundToggle } from '@/components/ui/SoundToggle';
 import { useHeaderEntry } from '@/hooks/useHeaderEntry';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useScrolledPast } from '@/hooks/useScrolledPast';
@@ -29,7 +30,10 @@ export const Header = () => {
       )}
     >
       <HeaderLogo ref={logoRef} />
-      <HeaderNav itemsRef={navItemsRef} />
+      <div className="flex items-center gap-2">
+        <SoundToggle />
+        <HeaderNav itemsRef={navItemsRef} />
+      </div>
     </header>
   );
 };

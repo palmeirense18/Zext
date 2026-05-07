@@ -3,8 +3,10 @@
 import { useGSAP } from '@gsap/react';
 import { type RefObject, useRef } from 'react';
 import type * as THREE from 'three';
+import { sounds } from '@/lib/audio/sounds';
 import { HERO_EASE, HERO_TIMING, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
 import { ensureGsapPlugins, gsap, SplitText } from '@/lib/gsap';
+import { isSoundEnabled } from './useSound';
 
 type MaterialWithOpacity = THREE.Material & { opacity: number; transparent: boolean };
 
@@ -120,6 +122,14 @@ export const useHeroTimeline = ({
           ease: HERO_EASE.morph,
         },
         HERO_TIMING.morphStart - 0.3
+      );
+
+      tl.call(
+        () => {
+          if (isSoundEnabled()) sounds.morphSwoosh();
+        },
+        undefined,
+        HERO_TIMING.morphStart
       );
 
       tl.to(
