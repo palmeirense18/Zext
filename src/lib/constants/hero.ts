@@ -19,8 +19,19 @@ export const RAZOR_FINAL_POSE = {
   rotationX: -0.25,
   rotationY: 0.45,
   rotationZ: 0.0,
-  positionY: 0.4,
-  scale: 6.5,
+  positionY: 0,
+  scale: 0.008,
+} as const;
+
+/**
+ * Base orientation correction for the .glb — model exports often have
+ * arbitrary axis conventions. Applied as inner-group rotation before
+ * the showcase pose. Tune via __zextDebug.cloned.rotation in console.
+ */
+export const RAZOR_BASE_ROTATION = {
+  x: -Math.PI / 2,
+  y: 0,
+  z: Math.PI / 2,
 } as const;
 
 export const Z_INITIAL = {
@@ -51,10 +62,10 @@ export const MATERIAL_DEFAULTS = {
   horn: {
     color: 0x141418,
     metalness: 0.0,
-    roughness: 0.4,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.2,
-    envMapIntensity: 1.2,
+    roughness: 0.5,
+    clearcoat: 0.25,
+    clearcoatRoughness: 0.4,
+    envMapIntensity: 0.4,
   },
   pin: {
     color: 0xc8c8c8,

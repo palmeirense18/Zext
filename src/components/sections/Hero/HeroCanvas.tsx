@@ -1,6 +1,5 @@
 'use client';
 
-import { Environment } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { type RefObject, Suspense } from 'react';
 import * as THREE from 'three';
@@ -10,6 +9,7 @@ import { DPRController } from '@/components/three/DPRController';
 import { Effects } from '@/components/three/Effects';
 import { DramaticLighting } from '@/components/three/Lighting/DramaticLighting';
 import { Razor } from '@/components/three/Razor';
+import { RoomEnv } from '@/components/three/RoomEnv';
 import { ZMark } from '@/components/three/ZMark';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
 import { TONE_MAPPING_EXPOSURE } from '@/lib/constants/hero';
@@ -21,7 +21,7 @@ interface HeroCanvasProps {
   zGroupRef: RefObject<THREE.Group | null>;
   zMaterialRef: RefObject<THREE.MeshPhysicalMaterial | null>;
   razorGroupRef: RefObject<THREE.Group | null>;
-  razorMaterialsRef: RefObject<THREE.MeshPhysicalMaterial[]>;
+  razorMaterialsRef: RefObject<(THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial)[]>;
   freeMotionRef: RefObject<boolean>;
   parallaxRef: ParallaxRef;
   onRazorReady: () => void;
@@ -61,7 +61,7 @@ export const HeroCanvas = ({
     >
       <DPRController tier={tier} />
       <color attach="background" args={[0x0a0a0a]} />
-      <Environment preset="studio" environmentIntensity={0.6} />
+      <RoomEnv intensity={0.9} />
       <DramaticLighting tier={tier} />
       <ZMark groupRef={zGroupRef} materialRef={zMaterialRef} />
       <Suspense fallback={null}>

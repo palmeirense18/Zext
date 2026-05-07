@@ -5,38 +5,44 @@ import { useFrame } from '@react-three/fiber';
 import { type RefObject, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
-import { FLOAT, MATERIAL_DEFAULTS, PARALLAX, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
+import { FLOAT, PARALLAX, RAZOR_BASE_ROTATION, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
 
 useGLTF.preload('/models/razor.glb');
 
-type PhysicalMaterial = THREE.MeshPhysicalMaterial;
+type StandardLikeMaterial = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
 
-const isLikelyPin = (mesh: THREE.Mesh): boolean => {
-  const name = mesh.name.toLowerCase();
-  return name.includes('pin') || name.includes('pivot') || name.includes('rivet');
+const isStandardLike = (mat: THREE.Material | THREE.Material[]): mat is StandardLikeMaterial => {
+  const single = Array.isArray(mat) ? mat[0] : mat;
+  return single instanceof THREE.MeshStandardMaterial;
 };
 
-const isLikelySteel = (mesh: THREE.Mesh): boolean => {
-  const name = mesh.name.toLowerCase();
-  if (name.includes('blade') || name.includes('lamin') || name.includes('steel')) return true;
-  if (
-    name.includes('handle') ||
-    name.includes('cabo') ||
-    name.includes('horn') ||
-    name.includes('grip')
-  )
-    return false;
-  if (isLikelyPin(mesh)) return false;
-  const mat = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as
-    | THREE.MeshStandardMaterial
-    | undefined;
-  if (mat && 'metalness' in mat && (mat.metalness ?? 0) > 0.5) return true;
-  return false;
+/**
+ * Mesh names in this specific .glb are inverted (handle/blade swapped) and
+ * we can't rely on heuristics. So we keep the modeler's original materials
+ * (color, metalness, roughness, maps) and only adjust:
+ *  - transparent + opacity (so the GSAP fade-in animation works)
+ *  - envMapIntensity (calibrated for our dramatic scene)
+ *  - clearcoat (subtle polish on non-metallic parts)
+ */
+const tuneMaterial = (mat: StandardLikeMaterial): StandardLikeMaterial => {
+  mat.transparent = true;
+  mat.opacity = 0;
+  if (mat.metalness > 0.5) {
+    mat.envMapIntensity = 1.6;
+  } else {
+    mat.envMapIntensity = 0.55;
+    if (mat instanceof THREE.MeshPhysicalMaterial) {
+      mat.clearcoat = 0.3;
+      mat.clearcoatRoughness = 0.35;
+    }
+  }
+  mat.needsUpdate = true;
+  return mat;
 };
 
 interface RazorProps {
   groupRef: RefObject<THREE.Group | null>;
-  materialsRef: RefObject<PhysicalMaterial[]>;
+  materialsRef: RefObject<StandardLikeMaterial[]>;
   freeMotionRef: RefObject<boolean>;
   parallaxRef: ParallaxRef;
   onReady: () => void;
@@ -62,26 +68,19 @@ export const Razor = ({
       if (!(obj instanceof THREE.Mesh)) return;
       obj.castShadow = false;
       obj.receiveShadow = false;
-      const presetSource = isLikelyPin(obj)
-        ? MATERIAL_DEFAULTS.pin
-        : isLikelySteel(obj)
-          ? MATERIAL_DEFAULTS.steel
-          : MATERIAL_DEFAULTS.horn;
-      const next = new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(presetSource.color),
-        metalness: presetSource.metalness,
-        roughness: presetSource.roughness,
-        envMapIntensity: presetSource.envMapIntensity,
-        transparent: true,
-        opacity: 0,
-      });
-      if ('clearcoat' in presetSource) {
-        next.clearcoat = presetSource.clearcoat;
-        next.clearcoatRoughness = presetSource.clearcoatRoughness;
-      }
-      obj.material = next;
-      materialsRef.current.push(next);
+      if (!obj.material || !isStandardLike(obj.material)) return;
+      const tuned = tuneMaterial(obj.material as StandardLikeMaterial);
+      materialsRef.current.push(tuned);
     });
+
+    // Auto-center the model: glTF exports often have arbitrary origin offsets.
+    // Translate cloned so its bounding-box center sits at the local origin
+    // (then the outer group's positionY places it where we want).
+    const box = new THREE.Box3().setFromObject(cloned);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    cloned.position.sub(center);
+
     onReadyRef.current();
   }, [cloned, materialsRef]);
 
@@ -105,7 +104,9 @@ export const Razor = ({
       scale={RAZOR_FINAL_POSE.scale}
     >
       <group ref={floatGroupRef}>
-        <primitive object={cloned} />
+        <group rotation={[RAZOR_BASE_ROTATION.x, RAZOR_BASE_ROTATION.y, RAZOR_BASE_ROTATION.z]}>
+          <primitive object={cloned} />
+        </group>
       </group>
     </group>
   );

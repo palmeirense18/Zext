@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import type * as THREE from 'three';
 import { useGPUTier } from '@/hooks/useGPUTier';
+import { useHeroScrollTransition } from '@/hooks/useHeroScrollTransition';
 import { useHeroTimeline } from '@/hooks/useHeroTimeline';
 import { useMouseParallax } from '@/hooks/useMouseParallax';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -28,10 +29,11 @@ const useIsMobile = (): boolean => {
 
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const zGroupRef = useRef<THREE.Group>(null);
   const zMaterialRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const razorGroupRef = useRef<THREE.Group>(null);
-  const razorMaterialsRef = useRef<THREE.MeshPhysicalMaterial[]>([]);
+  const razorMaterialsRef = useRef<(THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial)[]>([]);
   const freeMotionRef = useRef(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
@@ -56,24 +58,28 @@ export const Hero = () => {
     reducedMotion,
   });
 
+  useHeroScrollTransition({ containerRef, contentRef, reducedMotion });
+
   return (
     <section
       ref={containerRef}
       className="relative h-[100svh] w-full overflow-hidden bg-bg"
       aria-label="Zext — Barbearia Americana"
     >
-      <HeroCanvas
-        tier={tier}
-        isMobile={isMobile}
-        zGroupRef={zGroupRef}
-        zMaterialRef={zMaterialRef}
-        razorGroupRef={razorGroupRef}
-        razorMaterialsRef={razorMaterialsRef}
-        freeMotionRef={freeMotionRef}
-        parallaxRef={parallaxRef}
-        onRazorReady={() => setRazorReady(true)}
-      />
-      <HeroOverlay titleRef={titleRef} taglineRef={taglineRef} />
+      <div ref={contentRef} className="absolute inset-0">
+        <HeroCanvas
+          tier={tier}
+          isMobile={isMobile}
+          zGroupRef={zGroupRef}
+          zMaterialRef={zMaterialRef}
+          razorGroupRef={razorGroupRef}
+          razorMaterialsRef={razorMaterialsRef}
+          freeMotionRef={freeMotionRef}
+          parallaxRef={parallaxRef}
+          onRazorReady={() => setRazorReady(true)}
+        />
+        <HeroOverlay titleRef={titleRef} taglineRef={taglineRef} />
+      </div>
     </section>
   );
 };

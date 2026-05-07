@@ -65,6 +65,7 @@ export const useHeroTimeline = ({
       splitsRef.current = [];
 
       if (!ready) {
+        zGroup.visible = true;
         gsap.set(zGroup.scale, { x: 1, y: 1, z: 1 });
         gsap.set(zMaterial, { opacity: 1 });
         gsap.set([title, tagline], { opacity: 0 });
@@ -73,7 +74,7 @@ export const useHeroTimeline = ({
       }
 
       if (reducedMotion) {
-        gsap.set(zGroup.scale, { x: 0, y: 0, z: 0 });
+        zGroup.visible = false;
         gsap.set(zMaterial, { opacity: 0 });
         for (const mat of materials) gsap.set(mat, { opacity: 1 });
         setRazorFinalPose(razorGroup);
@@ -86,6 +87,7 @@ export const useHeroTimeline = ({
       const taglineSplit = new SplitText(tagline, { type: 'words', wordsClass: 'split-word' });
       splitsRef.current.push(titleSplit, taglineSplit);
 
+      zGroup.visible = true;
       gsap.set(materials, { opacity: 0 });
       gsap.set(zMaterial, { opacity: 1 });
       gsap.set(zGroup.scale, { x: 1, y: 1, z: 1 });
@@ -125,6 +127,10 @@ export const useHeroTimeline = ({
         { opacity: 0, duration: HERO_TIMING.fadeOutZ, ease: 'power2.in' },
         HERO_TIMING.morphStart
       );
+
+      // Hide Z entirely once it's fully faded — eliminates any residual
+      // depth/shadow occlusion against the razor and overlay.
+      tl.set(zGroup, { visible: false }, HERO_TIMING.morphStart + HERO_TIMING.fadeOutZ);
 
       tl.to(
         materials,
