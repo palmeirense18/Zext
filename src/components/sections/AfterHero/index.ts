@@ -1,1 +1,0 @@
-export { AfterHero } from './AfterHero';

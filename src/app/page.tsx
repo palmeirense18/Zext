@@ -1,13 +1,15 @@
-import { AfterHero } from '@/components/sections/AfterHero';
 import { Header } from '@/components/sections/Header';
 import { Hero } from '@/components/sections/Hero';
+import { Sobre } from '@/components/sections/Sobre';
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Header />
-      <Hero />
-      <AfterHero />
-    </main>
+      <main>
+        <Hero />
+        <Sobre />
+      </main>
+    </>
   );
 }

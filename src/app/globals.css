@@ -7,6 +7,12 @@
   --color-line: #1a1a1a;
   --color-accent: #c5a572;
 
+  --color-sobre-bg: #ece7dd;
+  --color-sobre-fg: #0e0e0e;
+  --color-sobre-muted: #6b6358;
+  --color-sobre-accent: #b85a1f;
+  --color-sobre-line: rgba(14, 14, 14, 0.08);
+
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 
