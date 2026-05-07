@@ -29,7 +29,7 @@ export const HeaderNav = ({ itemsRef }: HeaderNavProps) => {
               href={item.href}
               onMouseEnter={() => play('navHover')}
               onClick={() => play('navClick')}
-              className="font-sans text-xs font-normal uppercase tracking-widest text-fg/70 opacity-0 transition-colors duration-200 hover:text-fg"
+              className="font-sans text-xs font-normal uppercase tracking-widest text-current/70 opacity-0 transition-colors duration-200 hover:text-current"
             >
               {item.label}
             </a>
@@ -39,7 +39,7 @@ export const HeaderNav = ({ itemsRef }: HeaderNavProps) => {
       <button
         type="button"
         aria-label="Abrir menu"
-        className="md:hidden inline-flex h-10 w-10 items-center justify-center text-fg/80 transition-colors hover:text-fg"
+        className="md:hidden inline-flex h-10 w-10 items-center justify-center text-current/80 transition-colors hover:text-current"
       >
         <Menu className="h-5 w-5" strokeWidth={1.5} />
       </button>

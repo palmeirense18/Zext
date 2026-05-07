@@ -38,10 +38,14 @@ export const SobreBlock = ({ eyebrowRef, titleRef, bodyRef, linkTrackRef }: Sobr
         ref={titleRef}
         className="mb-6 font-display font-light"
         style={{
-          fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+          fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)',
           lineHeight: 1.1,
           letterSpacing: '-0.015em',
           color: 'var(--color-sobre-fg)',
+          maxWidth: '14ch',
+          wordBreak: 'keep-all',
+          hyphens: 'none',
+          textWrap: 'pretty',
         }}
       >
         Euler Cortes, barbeiro fundador.

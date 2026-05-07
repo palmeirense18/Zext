@@ -28,6 +28,7 @@ export const Sobre = () => {
     <section
       ref={containerRef}
       id="sobre"
+      data-section-theme="light"
       aria-label="Sobre a Zext"
       className="relative w-full bg-[var(--color-sobre-bg)] text-[var(--color-sobre-fg)]"
       style={{

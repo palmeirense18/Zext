@@ -23,7 +23,7 @@ const isolateAndTune = (mesh: THREE.Mesh): void => {
     if (isStandardLike(c)) {
       c.transparent = false;
       c.opacity = 1;
-      c.envMapIntensity = c.metalness > 0.5 ? 1.2 : 0.7;
+      c.envMapIntensity = c.metalness > 0.5 ? 0.85 : 0.8;
       c.needsUpdate = true;
     }
     return c;
@@ -68,7 +68,7 @@ const RazorMesh = () => {
   });
 
   return (
-    <group ref={groupRef} scale={SOBRE_RAZOR.scale}>
+    <group ref={groupRef} position={[0, 0, 0]} scale={SOBRE_RAZOR.scale}>
       <group
         rotation={[
           SOBRE_RAZOR.baseRotation.x,

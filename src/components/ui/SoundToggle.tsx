@@ -20,7 +20,7 @@ export const SoundToggle = () => {
       onClick={handleClick}
       aria-label={enabled ? 'Desativar som' : 'Ativar som'}
       aria-pressed={enabled}
-      className="inline-flex h-10 w-10 items-center justify-center text-fg/60 transition-colors hover:text-fg"
+      className="inline-flex h-10 w-10 items-center justify-center text-current/60 transition-colors hover:text-current"
     >
       {enabled ? <Volume2 size={18} strokeWidth={1.5} /> : <VolumeX size={18} strokeWidth={1.5} />}
     </button>

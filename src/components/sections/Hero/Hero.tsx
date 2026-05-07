@@ -68,6 +68,7 @@ export const Hero = () => {
   return (
     <section
       ref={containerRef}
+      data-section-theme="dark"
       className="relative h-[100svh] w-full overflow-hidden bg-bg"
       aria-label="Zext — Barbearia Americana"
     >
