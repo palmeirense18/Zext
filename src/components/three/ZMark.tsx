@@ -24,7 +24,9 @@ export const ZMark = ({ groupRef, materialRef }: ZMarkProps) => {
   });
 
   return (
-    <group ref={groupRef}>
+    // TEMP: Z mark hidden because morph timeline is broken (Suspense/useEffect
+    // timing issue with useGLTF). When morph is fixed, restore visible={true}.
+    <group ref={groupRef} visible={false}>
       <mesh geometry={geometry}>
         <meshPhysicalMaterial
           ref={materialRef}
@@ -35,7 +37,7 @@ export const ZMark = ({ groupRef, materialRef }: ZMarkProps) => {
           clearcoatRoughness={MATERIAL_DEFAULTS.steel.clearcoatRoughness}
           envMapIntensity={MATERIAL_DEFAULTS.steel.envMapIntensity}
           transparent
-          opacity={1}
+          opacity={0}
         />
       </mesh>
     </group>

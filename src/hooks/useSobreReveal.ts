@@ -9,7 +9,9 @@ import { useReducedMotion } from './useReducedMotion';
 interface UseSobreRevealOptions {
   containerRef: RefObject<HTMLElement | null>;
   eyebrowRef: RefObject<HTMLDivElement | null>;
-  manifestoLinesRef: RefObject<(HTMLElement | null)[]>;
+  titleRef: RefObject<HTMLHeadingElement | null>;
+  bodyRef: RefObject<HTMLParagraphElement | null>;
+  statsRef: RefObject<(HTMLDivElement | null)[]>;
   blockEyebrowRef: RefObject<HTMLDivElement | null>;
   blockTitleRef: RefObject<HTMLHeadingElement | null>;
   blockBodyRef: RefObject<HTMLParagraphElement | null>;
@@ -26,9 +28,9 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
 
       const container = opts.containerRef.current;
       const eyebrow = opts.eyebrowRef.current;
-      const lines = (opts.manifestoLinesRef.current ?? []).filter(
-        (el): el is HTMLElement => el !== null
-      );
+      const title = opts.titleRef.current;
+      const body = opts.bodyRef.current;
+      const stats = (opts.statsRef.current ?? []).filter((el): el is HTMLDivElement => el !== null);
       const blockEyebrow = opts.blockEyebrowRef.current;
       const blockTitle = opts.blockTitleRef.current;
       const blockBody = opts.blockBodyRef.current;
@@ -37,7 +39,9 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
       if (
         !container ||
         !eyebrow ||
-        lines.length === 0 ||
+        !title ||
+        !body ||
+        stats.length === 0 ||
         !blockEyebrow ||
         !blockTitle ||
         !blockBody ||
@@ -50,7 +54,7 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
       splitsRef.current = [];
 
       if (reducedMotion) {
-        gsap.set([eyebrow, blockEyebrow, blockTitle, blockBody, ...lines], {
+        gsap.set([eyebrow, title, body, ...stats, blockEyebrow, blockTitle, blockBody], {
           opacity: 1,
           y: 0,
           rotateX: 0,
@@ -59,25 +63,29 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
         return;
       }
 
-      const lineSplits = lines.map(
-        (l) => new SplitText(l, { type: 'lines', linesClass: 'split-line' })
-      );
-      splitsRef.current.push(...lineSplits);
-      const allManifestoLines = lineSplits.flatMap((s) => s.lines);
-
-      const titleSplit = new SplitText(blockTitle, { type: 'chars', charsClass: 'split-char' });
-      const bodySplit = new SplitText(blockBody, { type: 'words', wordsClass: 'split-word' });
-      splitsRef.current.push(titleSplit, bodySplit);
+      const titleSplit = new SplitText(title, { type: 'lines', linesClass: 'split-line' });
+      const bodySplit = new SplitText(body, { type: 'words', wordsClass: 'split-word' });
+      const blockTitleSplit = new SplitText(blockTitle, {
+        type: 'chars',
+        charsClass: 'split-char',
+      });
+      const blockBodySplit = new SplitText(blockBody, {
+        type: 'words',
+        wordsClass: 'split-word',
+      });
+      splitsRef.current.push(titleSplit, bodySplit, blockTitleSplit, blockBodySplit);
 
       gsap.set([eyebrow, blockEyebrow], { opacity: 0, y: 12 });
-      gsap.set(allManifestoLines, {
+      gsap.set(titleSplit.lines, {
         yPercent: 110,
         rotateX: 75,
         opacity: 0,
         transformOrigin: '50% 0%',
       });
-      gsap.set(titleSplit.chars, { yPercent: 110, opacity: 0 });
       gsap.set(bodySplit.words, { yPercent: 80, opacity: 0 });
+      gsap.set(stats, { opacity: 0, y: 16 });
+      gsap.set(blockTitleSplit.chars, { yPercent: 110, opacity: 0 });
+      gsap.set(blockBodySplit.words, { yPercent: 80, opacity: 0 });
       gsap.set(linkTrack, { scaleX: 0 });
 
       const tl = gsap.timeline({
@@ -89,43 +97,31 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
         },
       });
 
+      // Ato 1
       tl.to(
         eyebrow,
-        { opacity: 1, y: 0, duration: SOBRE_TIMING.eyebrowDuration, ease: SOBRE_EASE.reveal },
+        {
+          opacity: 1,
+          y: 0,
+          duration: SOBRE_TIMING.eyebrowDuration,
+          ease: SOBRE_EASE.reveal,
+        },
         0
       );
 
       tl.to(
-        allManifestoLines,
+        titleSplit.lines,
         {
           yPercent: 0,
           rotateX: 0,
           opacity: 1,
-          duration: SOBRE_TIMING.manifestoLineDuration,
-          stagger: SOBRE_TIMING.manifestoStagger,
+          duration: SOBRE_TIMING.titleLineDuration,
+          stagger: SOBRE_TIMING.titleLineStagger,
           ease: SOBRE_EASE.reveal,
         },
         0.2
       );
 
-      const blockStart = 0.2 + lines.length * SOBRE_TIMING.manifestoStagger + 0.4;
-
-      tl.to(
-        blockEyebrow,
-        { opacity: 1, y: 0, duration: SOBRE_TIMING.eyebrowDuration, ease: SOBRE_EASE.reveal },
-        blockStart
-      );
-      tl.to(
-        titleSplit.chars,
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: SOBRE_TIMING.bodyDuration,
-          stagger: 0.02,
-          ease: SOBRE_EASE.reveal,
-        },
-        blockStart + 0.1
-      );
       tl.to(
         bodySplit.words,
         {
@@ -135,8 +131,62 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
           stagger: SOBRE_TIMING.bodyWordStagger,
           ease: SOBRE_EASE.reveal,
         },
-        blockStart + 0.1 + SOBRE_TIMING.bodyDelay
+        SOBRE_TIMING.bodyDelay
       );
+
+      tl.to(
+        stats,
+        {
+          opacity: 1,
+          y: 0,
+          duration: SOBRE_TIMING.statDuration,
+          stagger: SOBRE_TIMING.statStagger,
+          ease: SOBRE_EASE.reveal,
+        },
+        SOBRE_TIMING.statDelay
+      );
+
+      // Ato 2
+      const blockStart =
+        SOBRE_TIMING.statDelay +
+        stats.length * SOBRE_TIMING.statStagger +
+        SOBRE_TIMING.blockDelayAfterStats;
+
+      tl.to(
+        blockEyebrow,
+        {
+          opacity: 1,
+          y: 0,
+          duration: SOBRE_TIMING.eyebrowDuration,
+          ease: SOBRE_EASE.reveal,
+        },
+        blockStart
+      );
+
+      tl.to(
+        blockTitleSplit.chars,
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: SOBRE_TIMING.bodyDuration,
+          stagger: SOBRE_TIMING.blockTitleStagger,
+          ease: SOBRE_EASE.reveal,
+        },
+        blockStart + 0.1
+      );
+
+      tl.to(
+        blockBodySplit.words,
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: SOBRE_TIMING.bodyDuration,
+          stagger: SOBRE_TIMING.bodyWordStagger,
+          ease: SOBRE_EASE.reveal,
+        },
+        blockStart + 0.1 + SOBRE_TIMING.blockBodyDelay
+      );
+
       tl.to(
         linkTrack,
         {
@@ -144,7 +194,7 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
           duration: SOBRE_TIMING.underlineDuration,
           ease: SOBRE_EASE.underline,
         },
-        blockStart + 0.8
+        blockStart + SOBRE_TIMING.underlineDelay
       );
 
       return () => {

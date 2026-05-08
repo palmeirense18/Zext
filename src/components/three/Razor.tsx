@@ -30,8 +30,11 @@ const isStandardLike = (mat: THREE.Material | THREE.Material[]): mat is Standard
  *  - clearcoat (subtle polish on non-metallic parts)
  */
 const tuneMaterial = (mat: StandardLikeMaterial): StandardLikeMaterial => {
+  // TEMP: morph timeline currently broken (ready never fires due to Suspense
+  // timing issue between useGLTF and useEffect). Setting opacity 1 so model is
+  // visible immediately without needing the morph. Fix in dedicated prompt.
   mat.transparent = true;
-  mat.opacity = 0;
+  mat.opacity = 1;
   if (mat.metalness > 0.5) {
     mat.envMapIntensity = 1.6;
   } else {
@@ -69,6 +72,21 @@ export const Razor = ({
 
   useEffect(() => {
     materialsRef.current = [];
+
+    // Some .glb files (notably Sketchfab exports) carry massive internal
+    // position offsets in inner groups. Zero them out before computing bounds.
+    cloned.traverse((obj) => {
+      if (obj === cloned) return;
+      if (
+        obj instanceof THREE.Group &&
+        (Math.abs(obj.position.x) > 100 ||
+          Math.abs(obj.position.y) > 100 ||
+          Math.abs(obj.position.z) > 100)
+      ) {
+        obj.position.set(0, 0, 0);
+      }
+    });
+
     cloned.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
       obj.castShadow = false;
@@ -78,12 +96,15 @@ export const Razor = ({
       materialsRef.current.push(tuned);
     });
 
-    // Auto-center the model: glTF exports often have arbitrary origin offsets.
-    // Translate cloned so its bounding-box center sits at the local origin
-    // (then the outer group's positionY places it where we want).
+    // Auto-center: compute box in world space, convert center to cloned's
+    // parent's local frame before subtracting (handles parent scale chains).
+    cloned.updateWorldMatrix(true, true);
     const box = new THREE.Box3().setFromObject(cloned);
     const center = new THREE.Vector3();
     box.getCenter(center);
+    if (cloned.parent) {
+      cloned.parent.worldToLocal(center);
+    }
     cloned.position.sub(center);
 
     onReadyRef.current();

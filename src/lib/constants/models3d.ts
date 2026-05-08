@@ -1,9 +1,9 @@
 // NOTE: Calibrated for the Trabalhos atmospheric background usage.
-// Larger scale (0.4) and slower rotation (0.2 rad/s ≈ 32s/turn) so the pole
-// reads as a contemplative ambient layer behind the bento grid.
+// Discreet scale (0.18) and slow rotation (0.2 rad/s ≈ 32s/turn) so the pole
+// reads as a subtle ambient layer behind the bento grid.
 export const BARBER_POLE = {
   modelPath: '/models/barbers_pole.glb',
-  scale: 0.4,
+  scale: 0.18,
   rotationSpeedRad: 0.2,
   cameraPos: [0, 0, 4] as readonly [number, number, number],
   cameraFov: 28,

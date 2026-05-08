@@ -3,12 +3,15 @@
 import { useRef } from 'react';
 import { useSobreReveal } from '@/hooks/useSobreReveal';
 import { SobreBlock } from './SobreBlock';
-import { SobreManifesto } from './SobreManifesto';
+import { SobreIntro } from './SobreIntro';
+import { SobreStats } from './SobreStats';
 
 export const Sobre = () => {
   const containerRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
-  const manifestoLinesRef = useRef<(HTMLElement | null)[]>([]);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
+  const statsRef = useRef<(HTMLDivElement | null)[]>([]);
   const blockEyebrowRef = useRef<HTMLDivElement>(null);
   const blockTitleRef = useRef<HTMLHeadingElement>(null);
   const blockBodyRef = useRef<HTMLParagraphElement>(null);
@@ -17,7 +20,9 @@ export const Sobre = () => {
   useSobreReveal({
     containerRef,
     eyebrowRef,
-    manifestoLinesRef,
+    titleRef,
+    bodyRef,
+    statsRef,
     blockEyebrowRef,
     blockTitleRef,
     blockBodyRef,
@@ -36,8 +41,9 @@ export const Sobre = () => {
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
-      <SobreManifesto eyebrowRef={eyebrowRef} linesRef={manifestoLinesRef} />
-      <div style={{ height: 'clamp(6rem, 14vw, 14rem)' }} aria-hidden />
+      <SobreIntro eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />
+      <SobreStats statsRef={statsRef} />
+      <div style={{ height: 'clamp(6rem, 12vw, 12rem)' }} aria-hidden />
       <SobreBlock
         eyebrowRef={blockEyebrowRef}
         titleRef={blockTitleRef}

@@ -21,7 +21,7 @@ export const TrabalhosBento = ({ cardsRef }: TrabalhosBentoProps) => (
       className="grid"
       style={{
         gridTemplateColumns: 'repeat(6, 1fr)',
-        gap: 'clamp(0.75rem, 1.5vw, 1.25rem)',
+        gap: 'clamp(0.25rem, 0.5vw, 0.5rem)',
         gridAutoFlow: 'dense',
       }}
     >

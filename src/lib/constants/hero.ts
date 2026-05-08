@@ -18,11 +18,11 @@ export const HERO_EASE = {
 // NOTE: Calibrated for the Hero 3D model (currently salon_clippers.glb).
 // Despite the "RAZOR_*" naming, applies to whichever model Razor.tsx loads.
 export const RAZOR_FINAL_POSE = {
-  rotationX: -0.25,
-  rotationY: 0.45,
+  rotationX: 0,
+  rotationY: 0.4,
   rotationZ: 0.0,
   positionY: 0,
-  scale: 0.0018,
+  scale: 3.4,
 } as const;
 
 /**
