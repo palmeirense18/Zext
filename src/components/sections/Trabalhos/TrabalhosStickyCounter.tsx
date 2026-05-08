@@ -39,8 +39,8 @@ export const TrabalhosStickyCounter = ({ sectionRef }: TrabalhosStickyCounterPro
         pointerEvents: 'none',
       }}
     >
-      <span>08 / 08</span>
-      <span>·</span>
+      <span className="font-mono">08 / 08</span>
+      <span aria-hidden>·</span>
       <span>Seleção 2026</span>
     </div>
   );

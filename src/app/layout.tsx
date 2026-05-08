@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -17,6 +17,13 @@ const inter = Inter({
   display: 'swap',
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-mono',
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'Zext — Barbearia Americana',
   description: 'Zext by Euler Cortes — barbearia americana em SP.',
@@ -24,7 +31,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${cormorantGaramond.variable} ${inter.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${cormorantGaramond.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

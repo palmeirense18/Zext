@@ -36,6 +36,7 @@
 
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 
   --tracking-widest-plus: 0.3em;
 }
@@ -68,5 +69,44 @@ body {
     grid-column: span 1;
     grid-row: span 1;
     aspect-ratio: 4 / 5;
+  }
+}
+
+/* Atmospheric tech layer: grid + radial mesh utilities. */
+@layer utilities {
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgba(244, 239, 230, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: -1px -1px;
+  }
+
+  .tech-grid-warm {
+    background-image:
+      linear-gradient(to right, rgba(244, 239, 230, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 239, 230, 0.04) 1px, transparent 1px);
+    background-size: 100px 100px;
+    background-position: -1px -1px;
+  }
+
+  .tech-mesh-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 85% 15%, rgba(200, 165, 114, 0.08) 0%, transparent 45%),
+      radial-gradient(ellipse at 10% 90%, rgba(74, 104, 150, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tech-mesh-contato::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 90% 10%, rgba(184, 118, 60, 0.1) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
   }
 }

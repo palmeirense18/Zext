@@ -28,7 +28,7 @@ export const Trabalhos = () => {
       id="trabalhos"
       data-section-theme="dark"
       aria-label="Trabalhos da Zext"
-      className="relative w-full"
+      className="tech-grid relative w-full"
       style={{
         background: 'var(--color-trabalhos-bg)',
         color: 'var(--color-trabalhos-fg)',

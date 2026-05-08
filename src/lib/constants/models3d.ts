@@ -3,7 +3,7 @@
 // reads as a subtle ambient layer behind the bento grid.
 export const BARBER_POLE = {
   modelPath: '/models/barbers_pole.glb',
-  scale: 0.18,
+  scale: 0.26,
   rotationSpeedRad: 0.2,
   cameraPos: [0, 0, 4] as readonly [number, number, number],
   cameraFov: 28,

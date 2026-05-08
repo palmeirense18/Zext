@@ -30,7 +30,7 @@ export const Servicos = () => {
       id="servicos"
       data-section-theme="dark"
       aria-label="Serviços da Zext"
-      className="relative w-full"
+      className="tech-grid-warm relative w-full"
       style={{
         background: 'var(--color-servicos-bg)',
         color: 'var(--color-servicos-fg)',

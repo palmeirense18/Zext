@@ -37,23 +37,25 @@ export const SobreBlock = ({ eyebrowRef, titleRef, bodyRef, linkTrackRef }: Sobr
           className="mb-6 font-sans font-normal text-[var(--color-sobre-muted)]"
           style={{ fontSize: '11px', letterSpacing: '0.28em', textTransform: 'uppercase' }}
         >
-          (Quem cuida)
+          [ QUEM CUIDA ]
         </div>
         <h3
           ref={titleRef}
           className="mb-6 font-display font-light"
           style={{
-            fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)',
+            fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
             lineHeight: 1.1,
             letterSpacing: '-0.015em',
             color: 'var(--color-sobre-fg)',
-            maxWidth: '14ch',
+            maxWidth: '18ch',
             wordBreak: 'keep-all',
             hyphens: 'none',
-            textWrap: 'pretty',
+            overflowWrap: 'normal',
           }}
         >
-          Euler Cortes, barbeiro fundador.
+          Euler Cortes,
+          <br />
+          barbeiro fundador.
         </h3>
         <p
           ref={bodyRef}

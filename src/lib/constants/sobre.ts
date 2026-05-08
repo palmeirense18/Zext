@@ -35,7 +35,7 @@ export const SOBRE_RAZOR = {
 } as const;
 
 export const SOBRE_INTRO_TEXT = {
-  eyebrow: { label: '(Sobre)', counter: '01 / 04' },
+  eyebrow: { label: '[ SOBRE ]', counter: '01 / 04' },
   title: 'Onde a régua encontra o ritual.',
   body: 'A Zext nasceu em Americana pra elevar o corte masculino ao ritual que ele sempre foi. Cada cadeira é uma sessão. Cada cliente, uma assinatura.',
 } as const;

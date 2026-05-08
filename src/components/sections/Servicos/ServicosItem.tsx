@@ -34,7 +34,7 @@ export const ServicosItem = ({ data, isFirst, ref }: ServicosItemProps) => (
     >
       <div className="flex min-w-0 items-baseline gap-4 md:gap-6">
         <span
-          className="inline-flex shrink-0 items-center justify-center font-sans font-medium transition-all duration-400 ease-out group-hover:-translate-y-0.5 group-hover:border-[var(--color-servicos-accent)] group-hover:text-[var(--color-servicos-accent)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-[2px]"
+          className="inline-flex shrink-0 items-center justify-center font-mono font-medium transition-all duration-400 ease-out group-hover:-translate-y-0.5 group-hover:border-[var(--color-servicos-accent)] group-hover:text-[var(--color-servicos-accent)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-[2px]"
           style={{
             width: '36px',
             height: '22px',
@@ -87,7 +87,7 @@ export const ServicosItem = ({ data, isFirst, ref }: ServicosItemProps) => (
 
       <div className="flex shrink-0 flex-col items-end gap-1 transition-opacity duration-300 ease-out delay-[150ms]">
         <span
-          className="font-sans font-medium"
+          className="font-mono font-medium"
           style={{
             fontSize: '11px',
             letterSpacing: '0.2em',

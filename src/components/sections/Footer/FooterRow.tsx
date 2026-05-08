@@ -97,7 +97,7 @@ export const FooterRow = ({ borderRef, rowItemsRef }: FooterRowProps) => (
         ref={(el) => {
           rowItemsRef.current[2] = el;
         }}
-        className="font-sans font-normal"
+        className="font-mono font-normal"
         style={{
           fontSize: '11px',
           letterSpacing: '0.2em',

@@ -69,7 +69,7 @@ export const Hero = () => {
     <section
       ref={containerRef}
       data-section-theme="dark"
-      className="relative h-[100svh] w-full overflow-hidden bg-bg"
+      className="tech-grid tech-mesh-hero relative h-[100svh] w-full overflow-hidden bg-bg"
       aria-label="Zext — Barbearia Americana"
     >
       <div ref={contentRef} className="absolute inset-0">

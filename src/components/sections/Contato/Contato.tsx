@@ -29,7 +29,7 @@ export const Contato = () => {
       id="contato"
       data-section-theme="dark"
       aria-label="Contato com a Zext"
-      className="relative w-full"
+      className="tech-grid-warm tech-mesh-contato relative w-full"
       style={{
         background: 'var(--color-contato-bg)',
         color: 'var(--color-contato-fg)',
@@ -55,9 +55,9 @@ export const Contato = () => {
             color: 'var(--color-contato-muted)',
           }}
         >
-          <span>(Contato)</span>
+          <span>[ CONTATO ]</span>
           <span aria-hidden>●</span>
-          <span>04 / 04</span>
+          <span className="font-mono">04 / 04</span>
         </div>
 
         <ContatoMegaTitle linesRef={titleLinesRef} />

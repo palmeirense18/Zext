@@ -30,7 +30,7 @@ export const SobreIntro = ({ eyebrowRef, titleRef, bodyRef }: SobreIntroProps) =
     >
       <span>{SOBRE_INTRO_TEXT.eyebrow.label}</span>
       <span aria-hidden>●</span>
-      <span>{SOBRE_INTRO_TEXT.eyebrow.counter}</span>
+      <span className="font-mono">{SOBRE_INTRO_TEXT.eyebrow.counter}</span>
     </div>
 
     <h2

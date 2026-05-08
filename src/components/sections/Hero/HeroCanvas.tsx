@@ -60,7 +60,6 @@ export const HeroCanvas = ({
       camera={{ position: [0, 0.5, cameraZ], fov: 32, near: 0.1, far: 100 }}
     >
       <DPRController tier={tier} />
-      <color attach="background" args={[0x0a0a0a]} />
       <RoomEnv intensity={0.9} />
       <DramaticLighting tier={tier} />
       <ZMark groupRef={zGroupRef} materialRef={zMaterialRef} />

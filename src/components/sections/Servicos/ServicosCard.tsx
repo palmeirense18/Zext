@@ -39,8 +39,8 @@ export const ServicosCard = ({ cardRef, itemsRef, linkTrackRef }: ServicosCardPr
           color: 'var(--color-servicos-muted)',
         }}
       >
-        <span className="font-sans font-medium">06 Serviços</span>
-        <span className="hidden font-sans font-normal md:inline">Atendimento individual</span>
+        <span className="font-sans font-medium">[ 06 SERVIÇOS ]</span>
+        <span className="hidden font-sans font-normal md:inline">[ INDIVIDUAL ]</span>
       </div>
 
       <div style={{ borderTop: '1px solid var(--color-servicos-line)' }} aria-hidden />

@@ -27,9 +27,9 @@ export const ServicosHeader = ({ eyebrowRef, titleRef, bodyRef }: ServicosHeader
         color: 'var(--color-servicos-muted)',
       }}
     >
-      <span>(Serviços)</span>
+      <span>[ SERVIÇOS ]</span>
       <span aria-hidden>●</span>
-      <span>02 / 04</span>
+      <span className="font-mono">02 / 04</span>
     </div>
 
     <h2
