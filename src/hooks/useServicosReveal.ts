@@ -65,7 +65,7 @@ export const useServicosReveal = (opts: UseServicosRevealOptions): void => {
           trigger: container,
           start: SERVICOS_TIMING.triggerStart,
           end: SERVICOS_TIMING.triggerEnd,
-          toggleActions: 'play none none reverse',
+          toggleActions: 'play none none none',
         },
       });
 

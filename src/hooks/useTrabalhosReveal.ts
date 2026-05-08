@@ -60,7 +60,7 @@ export const useTrabalhosReveal = (opts: UseTrabalhosRevealOptions): void => {
           trigger: container,
           start: TRABALHOS_TIMING.triggerStart,
           end: TRABALHOS_TIMING.triggerEnd,
-          toggleActions: 'play none none reverse',
+          toggleActions: 'play none none none',
         },
       });
 

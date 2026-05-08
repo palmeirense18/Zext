@@ -17,19 +17,12 @@ export const TrabalhosBento = ({ cardsRef }: TrabalhosBentoProps) => (
       paddingRight: 'clamp(1.5rem, 5vw, 5rem)',
     }}
   >
-    <div
-      className="grid"
-      style={{
-        gridTemplateColumns: 'repeat(6, 1fr)',
-        gap: 'clamp(0.25rem, 0.5vw, 0.5rem)',
-        gridAutoFlow: 'dense',
-      }}
-    >
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[180px] md:[grid-auto-flow:dense] md:gap-[clamp(0.25rem,0.5vw,0.5rem)]">
       {TRABALHOS_DATA.map((data, idx) => (
         <TrabalhosCard
           key={data.id}
           data={data}
-          index={idx}
+          priority
           ref={(el) => {
             cardsRef.current[idx] = el;
           }}

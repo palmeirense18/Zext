@@ -64,7 +64,7 @@ export const TRABALHOS_DATA: readonly TrabalhoData[] = [
     title: 'BARBA SCULPT',
     tag: 'BARBA',
     aspectRatio: '3/4',
-    span: { col: 2, row: 2 },
+    span: { col: 3, row: 1 },
     objectPosition: 'center 35%',
   },
   {
@@ -74,7 +74,7 @@ export const TRABALHOS_DATA: readonly TrabalhoData[] = [
     title: 'BUZZ NAVALHADO',
     tag: 'NAVALHA',
     aspectRatio: '4/3',
-    span: { col: 4, row: 1 },
+    span: { col: 2, row: 2 },
     objectPosition: 'center 60%',
   },
   {
@@ -84,7 +84,7 @@ export const TRABALHOS_DATA: readonly TrabalhoData[] = [
     title: '[NOME DA FIGURA 1]',
     tag: 'CONVIDADO',
     aspectRatio: '3/4',
-    span: { col: 2, row: 2 },
+    span: { col: 2, row: 1 },
     objectPosition: 'center 30%',
   },
   {
@@ -114,7 +114,7 @@ export const TRABALHOS_DATA: readonly TrabalhoData[] = [
     title: '[NOME DA FIGURA 2]',
     tag: 'CONVIDADO',
     aspectRatio: '3/4',
-    span: { col: 2, row: 2 },
+    span: { col: 2, row: 1 },
     objectPosition: 'center 40%',
   },
 ] as const;

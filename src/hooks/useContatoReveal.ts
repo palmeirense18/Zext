@@ -58,7 +58,7 @@ export const useContatoReveal = (opts: UseContatoRevealOptions): void => {
           trigger: container,
           start: CONTATO_TIMING.triggerStart,
           end: CONTATO_TIMING.triggerEnd,
-          toggleActions: 'play none none reverse',
+          toggleActions: 'play none none none',
         },
       });
 

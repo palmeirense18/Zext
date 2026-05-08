@@ -1,13 +1,16 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTrabalhosReveal } from '@/hooks/useTrabalhosReveal';
-import { TrabalhosBarberPole } from './TrabalhosBarberPole';
 import { TrabalhosBento } from './TrabalhosBento';
 import { TrabalhosHeader } from './TrabalhosHeader';
 import { TrabalhosStickyCounter } from './TrabalhosStickyCounter';
 
 export const Trabalhos = () => {
+  useEffect(() => {
+    performance.mark('trabalhos-mount');
+  }, []);
+
   const containerRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -36,7 +39,6 @@ export const Trabalhos = () => {
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
-      <TrabalhosBarberPole />
       <TrabalhosStickyCounter sectionRef={containerRef} />
       <div className="relative" style={{ zIndex: 1 }}>
         <TrabalhosHeader eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />

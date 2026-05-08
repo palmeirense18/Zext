@@ -54,7 +54,7 @@ export const useFooterReveal = (opts: UseFooterRevealOptions): void => {
         scrollTrigger: {
           trigger: container,
           start: FOOTER_TIMING.triggerStart,
-          toggleActions: 'play none none reverse',
+          toggleActions: 'play none none none',
         },
       });
 

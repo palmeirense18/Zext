@@ -32,8 +32,6 @@ const useIsMobile = (): boolean => {
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const zGroupRef = useRef<THREE.Group>(null);
-  const zMaterialRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const razorGroupRef = useRef<THREE.Group>(null);
   const razorMaterialsRef = useRef<(THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial)[]>([]);
   const freeMotionRef = useRef(false);
@@ -52,8 +50,6 @@ export const Hero = () => {
 
   useHeroTimeline({
     containerRef,
-    zGroupRef,
-    zMaterialRef,
     razorGroupRef,
     razorMaterialsRef,
     freeMotionRef,
@@ -65,10 +61,26 @@ export const Hero = () => {
 
   useHeroScrollTransition({ containerRef, contentRef, reducedMotion });
 
+  // Prefetch the SobreRazor bundle during Hero idle so the Canvas + GLB
+  // decode happens off the critical path. razor.glb is already preloaded
+  // via Razor.tsx; this just lifts the JS module + scene processing.
+  useEffect(() => {
+    const prefetch = () => {
+      void import('@/components/sections/Sobre/SobreRazor');
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(prefetch, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(prefetch, 1500);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <section
       ref={containerRef}
       data-section-theme="dark"
+      data-no-contain
       className="tech-grid tech-mesh-hero relative h-[100svh] w-full overflow-hidden bg-bg"
       aria-label="Zext — Barbearia Americana"
     >
@@ -76,8 +88,6 @@ export const Hero = () => {
         <HeroCanvas
           tier={tier}
           isMobile={isMobile}
-          zGroupRef={zGroupRef}
-          zMaterialRef={zMaterialRef}
           razorGroupRef={razorGroupRef}
           razorMaterialsRef={razorMaterialsRef}
           freeMotionRef={freeMotionRef}

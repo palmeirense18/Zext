@@ -10,7 +10,6 @@ import { Effects } from '@/components/three/Effects';
 import { DramaticLighting } from '@/components/three/Lighting/DramaticLighting';
 import { Razor } from '@/components/three/Razor';
 import { RoomEnv } from '@/components/three/RoomEnv';
-import { ZMark } from '@/components/three/ZMark';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
 import { TONE_MAPPING_EXPOSURE } from '@/lib/constants/hero';
 import type { GPUTier } from '@/lib/gpu';
@@ -18,8 +17,6 @@ import type { GPUTier } from '@/lib/gpu';
 interface HeroCanvasProps {
   tier: GPUTier;
   isMobile: boolean;
-  zGroupRef: RefObject<THREE.Group | null>;
-  zMaterialRef: RefObject<THREE.MeshPhysicalMaterial | null>;
   razorGroupRef: RefObject<THREE.Group | null>;
   razorMaterialsRef: RefObject<(THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial)[]>;
   freeMotionRef: RefObject<boolean>;
@@ -28,16 +25,14 @@ interface HeroCanvasProps {
 }
 
 const PARTICLE_COUNTS: Record<GPUTier, number> = {
-  low: 120,
-  mid: 250,
-  high: 350,
+  low: 100,
+  mid: 150,
+  high: 200,
 };
 
 export const HeroCanvas = ({
   tier,
   isMobile,
-  zGroupRef,
-  zMaterialRef,
   razorGroupRef,
   razorMaterialsRef,
   freeMotionRef,
@@ -58,11 +53,11 @@ export const HeroCanvas = ({
         toneMappingExposure: TONE_MAPPING_EXPOSURE,
       }}
       camera={{ position: [0, 0.5, cameraZ], fov: 32, near: 0.1, far: 100 }}
+      frameloop="demand"
     >
       <DPRController tier={tier} />
       <RoomEnv intensity={0.9} />
       <DramaticLighting tier={tier} />
-      <ZMark groupRef={zGroupRef} materialRef={zMaterialRef} />
       <Suspense fallback={null}>
         <Razor
           groupRef={razorGroupRef}

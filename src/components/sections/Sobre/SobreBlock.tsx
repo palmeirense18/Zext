@@ -19,7 +19,7 @@ interface SobreBlockProps {
 
 export const SobreBlock = ({ eyebrowRef, titleRef, bodyRef, linkTrackRef }: SobreBlockProps) => {
   const razorWrapRef = useRef<HTMLDivElement>(null);
-  const razorInView = useInViewport(razorWrapRef, { rootMargin: '400px', once: true });
+  const razorInView = useInViewport(razorWrapRef, { rootMargin: '1500px', once: true });
 
   return (
     <div

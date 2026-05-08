@@ -1,12 +1,16 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSobreReveal } from '@/hooks/useSobreReveal';
 import { SobreBlock } from './SobreBlock';
 import { SobreIntro } from './SobreIntro';
 import { SobreStats } from './SobreStats';
 
 export const Sobre = () => {
+  useEffect(() => {
+    performance.mark('sobre-mount');
+  }, []);
+
   const containerRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);

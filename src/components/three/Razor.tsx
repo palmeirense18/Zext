@@ -6,13 +6,14 @@
 // to load razor.glb.
 
 import { useGLTF } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { type RefObject, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
 import { FLOAT, PARALLAX, RAZOR_BASE_ROTATION, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
 
 useGLTF.preload('/models/salon_clippers.glb');
+useGLTF.preload('/models/razor.glb');
 
 type StandardLikeMaterial = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
 
@@ -30,11 +31,8 @@ const isStandardLike = (mat: THREE.Material | THREE.Material[]): mat is Standard
  *  - clearcoat (subtle polish on non-metallic parts)
  */
 const tuneMaterial = (mat: StandardLikeMaterial): StandardLikeMaterial => {
-  // TEMP: morph timeline currently broken (ready never fires due to Suspense
-  // timing issue between useGLTF and useEffect). Setting opacity 1 so model is
-  // visible immediately without needing the morph. Fix in dedicated prompt.
   mat.transparent = true;
-  mat.opacity = 1;
+  mat.opacity = 0;
   if (mat.metalness > 0.5) {
     mat.envMapIntensity = 1.6;
   } else {
@@ -66,15 +64,19 @@ export const Razor = ({
   const floatGroupRef = useRef<THREE.Group>(null);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
+  const invalidate = useThree((state) => state.invalidate);
+  const gl = useThree((state) => state.gl);
+  const visibleRef = useRef(true);
 
   const { scene } = useGLTF('/models/salon_clippers.glb');
-  const cloned = useMemo(() => scene.clone(true), [scene]);
 
-  useEffect(() => {
-    materialsRef.current = [];
+  // SYNC clone preparation: zero internal Sketchfab offsets, tune materials
+  // to opacity 0, auto-center — all before the first paint, so the model
+  // never renders cru/teleporta.
+  const { cloned, materials } = useMemo(() => {
+    const cloned = scene.clone(true);
+    const materials: StandardLikeMaterial[] = [];
 
-    // Some .glb files (notably Sketchfab exports) carry massive internal
-    // position offsets in inner groups. Zero them out before computing bounds.
     cloned.traverse((obj) => {
       if (obj === cloned) return;
       if (
@@ -92,35 +94,64 @@ export const Razor = ({
       obj.castShadow = false;
       obj.receiveShadow = false;
       if (!obj.material || !isStandardLike(obj.material)) return;
-      const tuned = tuneMaterial(obj.material as StandardLikeMaterial);
-      materialsRef.current.push(tuned);
+      materials.push(tuneMaterial(obj.material as StandardLikeMaterial));
     });
 
-    // Auto-center: compute box in world space, convert center to cloned's
-    // parent's local frame before subtracting (handles parent scale chains).
     cloned.updateWorldMatrix(true, true);
     const box = new THREE.Box3().setFromObject(cloned);
     const center = new THREE.Vector3();
     box.getCenter(center);
-    if (cloned.parent) {
-      cloned.parent.worldToLocal(center);
-    }
     cloned.position.sub(center);
 
+    return { cloned, materials };
+  }, [scene]);
+
+  useEffect(() => {
+    materialsRef.current = materials;
     onReadyRef.current();
-  }, [cloned, materialsRef]);
+
+    return () => {
+      cloned.traverse((obj) => {
+        if (!(obj instanceof THREE.Mesh)) return;
+        obj.geometry?.dispose();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) m?.dispose?.();
+      });
+    };
+  }, [cloned, materials, materialsRef]);
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    if (!canvas || typeof window === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const wasVisible = visibleRef.current;
+        visibleRef.current = entry.isIntersecting;
+        if (!wasVisible && entry.isIntersecting) invalidate();
+      },
+      { rootMargin: '100px', threshold: 0 }
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [gl, invalidate]);
 
   useFrame((state) => {
+    if (!visibleRef.current) return;
     const floatGroup = floatGroupRef.current;
-    if (!floatGroup || !freeMotionRef.current) return;
-    const elapsed = state.clock.elapsedTime;
-    floatGroup.position.y = Math.sin(elapsed * FLOAT.frequencyHz * Math.PI * 2) * FLOAT.amplitudeY;
+    if (floatGroup && freeMotionRef.current) {
+      const elapsed = state.clock.elapsedTime;
+      floatGroup.position.y =
+        Math.sin(elapsed * FLOAT.frequencyHz * Math.PI * 2) * FLOAT.amplitudeY;
 
-    const target = parallaxRef.current;
-    const targetRotY = target.x * PARALLAX.rotationYRange;
-    const targetRotX = target.y * PARALLAX.rotationXRange;
-    floatGroup.rotation.y += (targetRotY - floatGroup.rotation.y) * PARALLAX.lerp;
-    floatGroup.rotation.x += (targetRotX - floatGroup.rotation.x) * PARALLAX.lerp;
+      const target = parallaxRef.current;
+      const targetRotY = target.x * PARALLAX.rotationYRange;
+      const targetRotX = target.y * PARALLAX.rotationXRange;
+      floatGroup.rotation.y += (targetRotY - floatGroup.rotation.y) * PARALLAX.lerp;
+      floatGroup.rotation.x += (targetRotX - floatGroup.rotation.x) * PARALLAX.lerp;
+    }
+    invalidate();
   });
 
   return (

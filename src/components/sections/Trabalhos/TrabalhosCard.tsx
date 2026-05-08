@@ -6,11 +6,11 @@ import { GLYPHS, type TrabalhoData } from '@/lib/constants/trabalhos';
 
 interface TrabalhosCardProps {
   data: TrabalhoData;
-  index: number;
+  priority?: boolean;
   ref?: Ref<HTMLAnchorElement>;
 }
 
-export const TrabalhosCard = ({ data, index, ref }: TrabalhosCardProps) => {
+export const TrabalhosCard = ({ data, priority = false, ref }: TrabalhosCardProps) => {
   const glyph = GLYPHS[data.tag];
 
   return (
@@ -18,12 +18,11 @@ export const TrabalhosCard = ({ data, index, ref }: TrabalhosCardProps) => {
       ref={ref}
       href={`#trabalho-${data.id}`}
       aria-label={data.imageAlt}
-      className="trabalhos-card group relative block cursor-pointer overflow-hidden rounded-[10px] bg-[rgba(244,233,225,0.04)]"
+      className="trabalhos-card group relative block aspect-[4/5] cursor-pointer overflow-hidden rounded-[10px] bg-[rgba(244,233,225,0.04)] md:aspect-auto"
       style={
         {
           '--col': data.span.col,
           '--row': data.span.row,
-          '--aspect': data.aspectRatio.replace('/', ' / '),
         } as CSSProperties
       }
     >
@@ -31,12 +30,14 @@ export const TrabalhosCard = ({ data, index, ref }: TrabalhosCardProps) => {
         src={data.imageSrc}
         alt={data.imageAlt}
         fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
-        priority={index < 2}
-        className="object-cover scale-[1.02] grayscale-[0.7] contrast-[1.1] sepia-[0.15] brightness-[0.92] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.05] group-hover:grayscale-0 group-hover:contrast-100 group-hover:sepia-0 group-hover:brightness-100"
+        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        priority={priority}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        className="trabalhos-img"
         style={{
+          objectFit: 'cover',
           objectPosition: data.objectPosition ?? 'center',
-          willChange: 'filter, transform',
         }}
       />
 

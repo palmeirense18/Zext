@@ -7,17 +7,12 @@ interface HeaderLogoProps {
 }
 
 export const HeaderLogo = ({ ref }: HeaderLogoProps) => (
-  <a
-    ref={ref}
-    href="#top"
-    aria-label="Zext — Início"
-    className="inline-flex items-center opacity-0"
-  >
+  <a ref={ref} href="#top" aria-label="Zext — Início" className="inline-flex items-center">
     {/* biome-ignore lint/performance/noImgElement: SVG asset, no optimization required */}
     <img
       src="/Logo.svg"
       alt="Zext"
-      className="block h-8 w-auto select-none md:h-10"
+      className="block h-10 w-auto select-none md:h-12"
       draggable={false}
     />
   </a>

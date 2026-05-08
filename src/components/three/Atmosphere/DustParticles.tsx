@@ -1,7 +1,7 @@
 'use client';
 
-import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 interface DustParticlesProps {
@@ -14,6 +14,9 @@ const SPREAD_Z = 6;
 
 export const DustParticles = ({ count }: DustParticlesProps) => {
   const pointsRef = useRef<THREE.Points>(null);
+  const invalidate = useThree((state) => state.invalidate);
+  const gl = useThree((state) => state.gl);
+  const visibleRef = useRef(true);
 
   const { positions, speeds } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -27,7 +30,25 @@ export const DustParticles = ({ count }: DustParticlesProps) => {
     return { positions: pos, speeds: spd };
   }, [count]);
 
+  useEffect(() => {
+    const canvas = gl.domElement;
+    if (!canvas || typeof window === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const wasVisible = visibleRef.current;
+        visibleRef.current = entry.isIntersecting;
+        if (!wasVisible && entry.isIntersecting) invalidate();
+      },
+      { rootMargin: '100px', threshold: 0 }
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [gl, invalidate]);
+
   useFrame((_, delta) => {
+    if (!visibleRef.current) return;
     const points = pointsRef.current;
     if (!points) return;
     const attr = points.geometry.attributes.position as THREE.BufferAttribute;
@@ -39,6 +60,7 @@ export const DustParticles = ({ count }: DustParticlesProps) => {
       arr[idx] = next > SPREAD_Y / 2 ? -SPREAD_Y / 2 : next;
     }
     attr.needsUpdate = true;
+    invalidate();
   });
 
   return (

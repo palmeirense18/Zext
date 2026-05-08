@@ -35,7 +35,7 @@ export const useHeroScrollTransition = ({
         },
       });
 
-      tl.to(content, { opacity: 0, scale: 0.95, ease: 'power2.in' }, 0);
+      tl.to(content, { opacity: 0, y: -100, ease: 'power2.in' }, 0);
     },
     { scope: containerRef, dependencies: [reducedMotion] }
   );

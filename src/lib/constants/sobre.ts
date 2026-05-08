@@ -24,7 +24,10 @@ export const SOBRE_EASE = {
 
 export const SOBRE_RAZOR = {
   scale: 0.0075,
+  mobileScale: 0.0045,
   positionY: 0,
+  cameraPos: [0, 0, 14] as readonly [number, number, number],
+  mobileCameraPos: [0, 0.3, 16] as readonly [number, number, number],
   baseRotation: { x: -Math.PI / 2, y: 0, z: Math.PI / 2 },
   finalRotY: 0.55,
   finalRotX: -0.18,

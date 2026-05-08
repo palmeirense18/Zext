@@ -1,4 +1,5 @@
 import { Contato } from '@/components/sections/Contato';
+import { BarberPoleDivider } from '@/components/sections/dividers/BarberPoleDivider';
 import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Hero } from '@/components/sections/Hero';
@@ -10,10 +11,11 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Hero />
         <Sobre />
         <Servicos />
+        <BarberPoleDivider />
         <Trabalhos />
         <Contato />
       </main>

@@ -26,9 +26,13 @@ export const Header = () => {
       ref={containerRef}
       data-theme={theme}
       data-scrolled={scrolled || undefined}
-      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 transition-[background-color,backdrop-filter,border-color,color] duration-300 md:px-8 md:py-5"
+      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between transition-[background-color,backdrop-filter,border-color,color] duration-300"
       style={{
         color: isLight ? 'var(--color-sobre-fg)' : 'var(--color-fg)',
+        paddingTop: 'clamp(1.25rem, 1.75vw, 1.75rem)',
+        paddingBottom: 'clamp(1.25rem, 1.75vw, 1.75rem)',
+        paddingLeft: 'clamp(1.5rem, 5vw, 5rem)',
+        paddingRight: 'clamp(1.5rem, 5vw, 5rem)',
         borderBottom: '1px solid',
         borderBottomColor: scrolled
           ? isLight
@@ -45,9 +49,9 @@ export const Header = () => {
       }}
     >
       <HeaderLogo ref={logoRef} />
-      <div className="flex items-center gap-2">
-        <SoundToggle />
+      <div className="flex items-center" style={{ gap: 'clamp(1.5rem, 3vw, 3rem)' }}>
         <HeaderNav itemsRef={navItemsRef} />
+        <SoundToggle />
       </div>
     </header>
   );

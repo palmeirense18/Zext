@@ -1,11 +1,15 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useServicosReveal } from '@/hooks/useServicosReveal';
 import { ServicosCard } from './ServicosCard';
 import { ServicosHeader } from './ServicosHeader';
 
 export const Servicos = () => {
+  useEffect(() => {
+    performance.mark('servicos-mount');
+  }, []);
+
   const containerRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);

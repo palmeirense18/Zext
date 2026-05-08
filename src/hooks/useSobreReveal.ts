@@ -93,7 +93,7 @@ export const useSobreReveal = (opts: UseSobreRevealOptions): void => {
           trigger: container,
           start: SOBRE_TIMING.triggerStart,
           end: SOBRE_TIMING.triggerEnd,
-          toggleActions: 'play none none reverse',
+          toggleActions: 'play none none none',
         },
       });
 

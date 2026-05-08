@@ -8,12 +8,11 @@ interface EffectsProps {
 }
 
 export const Effects = ({ tier }: EffectsProps) => {
-  if (tier === 'low') return null;
-  const intensity = tier === 'mid' ? 0.35 : 0.55;
+  if (tier !== 'high') return null;
 
   return (
     <EffectComposer>
-      <Bloom intensity={intensity} luminanceThreshold={0.82} luminanceSmoothing={0.95} mipmapBlur />
+      <Bloom intensity={0.55} luminanceThreshold={0.82} luminanceSmoothing={0.95} mipmapBlur />
     </EffectComposer>
   );
 };

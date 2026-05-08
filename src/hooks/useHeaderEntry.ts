@@ -28,6 +28,11 @@ export const useHeaderEntry = ({
         return;
       }
 
+      // Defensive synchronous lock to opacity 0 before paint — prevents flash
+      // now that the CSS opacity-0 class no longer hardcodes the hidden state.
+      if (logo) gsap.set(logo, { opacity: 0, y: -8 });
+      if (items.length) gsap.set(items, { opacity: 0, y: -6 });
+
       if (logo) {
         gsap.fromTo(
           logo,
