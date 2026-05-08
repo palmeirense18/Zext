@@ -27,6 +27,13 @@
   --color-trabalhos-line: rgba(244, 233, 225, 0.1);
   --color-trabalhos-overlay: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.75) 100%);
 
+  --color-contato-bg: #1a120b;
+  --color-contato-fg: #f4efe6;
+  --color-contato-muted: #7a6b5c;
+  --color-contato-accent: #b8763c;
+  --color-contato-line: rgba(244, 239, 230, 0.12);
+  --color-contato-hover: rgba(244, 239, 230, 0.04);
+
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 

@@ -1,3 +1,5 @@
+import { Contato } from '@/components/sections/Contato';
+import { Footer } from '@/components/sections/Footer';
 import { Header } from '@/components/sections/Header';
 import { Hero } from '@/components/sections/Hero';
 import { Servicos } from '@/components/sections/Servicos';
@@ -13,7 +15,9 @@ export default function Home() {
         <Sobre />
         <Servicos />
         <Trabalhos />
+        <Contato />
       </main>
+      <Footer />
     </>
   );
 }
