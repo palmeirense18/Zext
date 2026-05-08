@@ -45,6 +45,7 @@ export const ContatoMegaTitle = ({ linesRef }: ContatoMegaTitleProps) => (
           backgroundSize: '100% 100%',
           backgroundPosition: 'left bottom',
           paddingBottom: '0.05em',
+          willChange: 'transform, opacity',
         }}
       >
         {line.text}

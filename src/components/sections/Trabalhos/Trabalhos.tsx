@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { useTrabalhosReveal } from '@/hooks/useTrabalhosReveal';
+import { TrabalhosBarberPole } from './TrabalhosBarberPole';
 import { TrabalhosBento } from './TrabalhosBento';
 import { TrabalhosHeader } from './TrabalhosHeader';
 import { TrabalhosStickyCounter } from './TrabalhosStickyCounter';
@@ -35,10 +36,13 @@ export const Trabalhos = () => {
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
+      <TrabalhosBarberPole />
       <TrabalhosStickyCounter sectionRef={containerRef} />
-      <TrabalhosHeader eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />
-      <div style={{ height: 'clamp(3rem, 6vw, 6rem)' }} aria-hidden />
-      <TrabalhosBento cardsRef={cardsRef} />
+      <div className="relative" style={{ zIndex: 1 }}>
+        <TrabalhosHeader eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />
+        <div style={{ height: 'clamp(3rem, 6vw, 6rem)' }} aria-hidden />
+        <TrabalhosBento cardsRef={cardsRef} />
+      </div>
     </section>
   );
 };

@@ -26,7 +26,7 @@ export interface MegaTitleLine {
 
 export const MEGA_TITLE_LINES: readonly MegaTitleLine[] = [
   { text: 'Vem.', align: 'left' },
-  { text: 'Senta.', align: 'indent' },
+  { text: 'Marca.', align: 'indent' },
   { text: 'Corta.', align: 'right' },
 ] as const;
 

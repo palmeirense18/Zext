@@ -34,7 +34,10 @@ export const TrabalhosCard = ({ data, index, ref }: TrabalhosCardProps) => {
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
         priority={index < 2}
         className="object-cover scale-[1.02] grayscale-[0.7] contrast-[1.1] sepia-[0.15] brightness-[0.92] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.05] group-hover:grayscale-0 group-hover:contrast-100 group-hover:sepia-0 group-hover:brightness-100"
-        style={{ objectPosition: data.objectPosition ?? 'center' }}
+        style={{
+          objectPosition: data.objectPosition ?? 'center',
+          willChange: 'filter, transform',
+        }}
       />
 
       <div

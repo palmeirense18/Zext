@@ -15,23 +15,25 @@ export const HERO_EASE = {
   textReveal: 'expo.out',
 } as const;
 
+// NOTE: Calibrated for the Hero 3D model (currently salon_clippers.glb).
+// Despite the "RAZOR_*" naming, applies to whichever model Razor.tsx loads.
 export const RAZOR_FINAL_POSE = {
   rotationX: -0.25,
   rotationY: 0.45,
   rotationZ: 0.0,
   positionY: 0,
-  scale: 0.008,
+  scale: 0.0018,
 } as const;
 
 /**
  * Base orientation correction for the .glb — model exports often have
  * arbitrary axis conventions. Applied as inner-group rotation before
- * the showcase pose. Tune via __zextDebug.cloned.rotation in console.
+ * the showcase pose.
  */
 export const RAZOR_BASE_ROTATION = {
   x: -Math.PI / 2,
   y: 0,
-  z: Math.PI / 2,
+  z: 0,
 } as const;
 
 export const Z_INITIAL = {

@@ -25,6 +25,7 @@ export const FooterWordmark = ({ wordmarkRef }: FooterWordmarkProps) => (
         letterSpacing: '-0.04em',
         color: 'var(--color-contato-fg)',
         textAlign: 'center',
+        willChange: 'transform, opacity',
       }}
     >
       ZEXT.

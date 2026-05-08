@@ -40,8 +40,8 @@ export const Header = () => {
             ? 'rgba(236, 231, 221, 0.6)'
             : 'rgba(10, 10, 10, 0.4)'
           : 'transparent',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
+        backdropFilter: scrolled ? 'blur(4px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(4px)' : 'none',
       }}
     >
       <HeaderLogo ref={logoRef} />

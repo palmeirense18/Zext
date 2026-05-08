@@ -1,5 +1,10 @@
 'use client';
 
+// NOTE: This component currently loads salon_clippers.glb as the Hero focal
+// model (despite "Razor" naming, kept for legacy refs and timeline contracts).
+// Sobre's reappearing object lives separately in SobreRazor.tsx and continues
+// to load razor.glb.
+
 import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { type RefObject, useEffect, useMemo, useRef } from 'react';
@@ -7,7 +12,7 @@ import * as THREE from 'three';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
 import { FLOAT, PARALLAX, RAZOR_BASE_ROTATION, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
 
-useGLTF.preload('/models/razor.glb');
+useGLTF.preload('/models/salon_clippers.glb');
 
 type StandardLikeMaterial = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
 
@@ -59,7 +64,7 @@ export const Razor = ({
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
 
-  const { scene } = useGLTF('/models/razor.glb');
+  const { scene } = useGLTF('/models/salon_clippers.glb');
   const cloned = useMemo(() => scene.clone(true), [scene]);
 
   useEffect(() => {

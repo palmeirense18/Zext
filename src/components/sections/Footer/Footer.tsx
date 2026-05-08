@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import { useFooterReveal } from '@/hooks/useFooterReveal';
-import { FooterBarberPole } from './FooterBarberPole';
 import { FooterRow } from './FooterRow';
 import { FooterWordmark } from './FooterWordmark';
 
@@ -24,7 +23,6 @@ export const Footer = () => {
         color: 'var(--color-contato-fg)',
       }}
     >
-      <FooterBarberPole />
       <FooterWordmark wordmarkRef={wordmarkRef} />
       <FooterRow borderRef={borderRef} rowItemsRef={rowItemsRef} />
     </footer>
