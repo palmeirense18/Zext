@@ -22,7 +22,7 @@ const alignStyle = (align: MegaTitleAlign): CSSProperties => {
 export const ContatoMegaTitle = ({ linesRef }: ContatoMegaTitleProps) => (
   <h2
     aria-label={MEGA_TITLE_LINES.map((l) => l.text).join(' ')}
-    className="m-0 flex flex-col"
+    className="relative m-0 flex flex-col"
     style={{ gap: 'clamp(0.25rem, 0.5vw, 0.5rem)' }}
   >
     {MEGA_TITLE_LINES.map((line, idx) => (
@@ -51,5 +51,24 @@ export const ContatoMegaTitle = ({ linesRef }: ContatoMegaTitleProps) => (
         {line.text}
       </span>
     ))}
+    {/*
+      CTA anchor — direct child of h2, positioned in the underline gap
+      BETWEEN Marca. (line 2) and Corta. (line 3), horizontally centered.
+      This matches the user's reference image: scissors lies horizontal
+      along the divider line with blades crossing into "Corta.".
+      top: 66.66% → exactly at the 2/3 mark of the 3-line h2 = the
+      visual gap between Marca. and Corta. underlines.
+    */}
+    <span
+      aria-hidden
+      data-scissors-anchor="cta"
+      className="pointer-events-none absolute"
+      style={{
+        left: '23%',
+        top: '77%',
+        width: 0,
+        height: 0,
+      }}
+    />
   </h2>
 );

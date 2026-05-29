@@ -48,9 +48,19 @@
 
 html,
 body {
-  background: var(--color-bg);
+  /* background moved to body::before so the global ScissorsScene canvas
+     (z-index:-1) is not covered by the root background-color. */
   color: var(--color-fg);
   font-family: var(--font-sans);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: -2;
+  pointer-events: none;
 }
 
 ::selection {

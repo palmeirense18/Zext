@@ -17,12 +17,21 @@ export const HERO_EASE = {
 
 // NOTE: Calibrated for the Hero 3D model (currently salon_clippers.glb).
 // Despite the "RAZOR_*" naming, applies to whichever model Razor.tsx loads.
+// This is the pose the Hero reveal lands on AND the starting state of the
+// scroll-driven travel timeline (see SCISSORS_HERO_POSE in
+// lib/constants/scissors.ts — kept in sync here so the reveal and the
+// travel agree on the Hero composition).
+//
+// Tuned via live slider panel in browser (after Hero invisible fix).
+// posX=-2.3 deslocada à esquerda do ZEXT, posY=1.0 um pouco pra cima,
+// rotZ quase zero (quase vertical), scale 2.0.
 export const RAZOR_FINAL_POSE = {
   rotationX: 0,
-  rotationY: 0.4,
-  rotationZ: 0.0,
-  positionY: 0,
-  scale: 3.4,
+  rotationY: 0.1,
+  rotationZ: -0.032,
+  positionX: -2.3,
+  positionY: 1.0,
+  scale: 2.0,
 } as const;
 
 /**
@@ -47,4 +56,8 @@ export const FLOAT = {
   frequencyHz: 0.6,
 } as const;
 
-export const TONE_MAPPING_EXPOSURE = 1.2;
+// Lowered from 1.2 → 0.9 in fix 2: combined with the new directional rig
+// (DramaticLighting.tsx) and reduced envMapIntensity (Razor.tsx tuneMaterial),
+// this brings the scissors out of "saturated white" in non-Hero phases while
+// keeping the Hero pose visibly lit by direct light.
+export const TONE_MAPPING_EXPOSURE = 0.9;

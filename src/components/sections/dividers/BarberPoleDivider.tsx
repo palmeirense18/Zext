@@ -9,12 +9,20 @@ export const BarberPoleDivider = ({ className = '' }: BarberPoleDividerProps) =>
     aria-hidden
     className={`relative flex w-full items-center justify-center ${className}`}
     style={{
-      background:
-        'linear-gradient(to bottom, var(--color-servicos-bg) 0%, var(--color-trabalhos-bg) 100%)',
       paddingTop: 'clamp(3rem, 6vw, 6rem)',
       paddingBottom: 'clamp(3rem, 6vw, 6rem)',
     }}
   >
+    {/* Gradient at z=-2 so the page-global scissors (z=-1) is visible
+        traveling through the divider between Serviços and Trabalhos. */}
+    <div
+      className="pointer-events-none absolute inset-0"
+      style={{
+        background:
+          'linear-gradient(to bottom, var(--color-servicos-bg) 0%, var(--color-trabalhos-bg) 100%)',
+        zIndex: -2,
+      }}
+    />
     <div
       className="relative"
       style={{

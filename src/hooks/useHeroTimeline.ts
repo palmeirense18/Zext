@@ -28,7 +28,7 @@ const setRazorFinalPose = (group: THREE.Group): void => {
     RAZOR_FINAL_POSE.rotationY,
     RAZOR_FINAL_POSE.rotationZ
   );
-  group.position.set(0, RAZOR_FINAL_POSE.positionY, 0);
+  group.position.set(RAZOR_FINAL_POSE.positionX, RAZOR_FINAL_POSE.positionY, 0);
   group.scale.setScalar(RAZOR_FINAL_POSE.scale);
 };
 
@@ -66,7 +66,8 @@ export const useHeroTimeline = ({
       }
 
       if (reducedMotion) {
-        for (const mat of materials) gsap.set(mat, { opacity: 1 });
+        // Materials are handled by Razor.tsx itself (self-contained fade-in
+        // there). Here we just lock the pose and reveal text immediately.
         setRazorFinalPose(razorGroup);
         gsap.set([title, tagline], { opacity: 1, y: 0 });
         freeMotionRef.current = true;
@@ -77,24 +78,21 @@ export const useHeroTimeline = ({
       const taglineSplit = new SplitText(tagline, { type: 'words', wordsClass: 'split-word' });
       splitsRef.current.push(titleSplit, taglineSplit);
 
-      gsap.set(materials, { opacity: 0 });
+      // Material opacity is animated by Razor.tsx itself (not here) so the
+      // fade-in survives StrictMode unmount/remount cycles where this
+      // useGSAP scope's cleanup would otherwise revert it.
       gsap.set([title, tagline], { opacity: 1 });
       gsap.set(titleSplit.chars, { yPercent: 110, opacity: 0 });
       gsap.set(taglineSplit.words, { yPercent: 80, opacity: 0 });
       freeMotionRef.current = false;
       setRazorFinalPose(razorGroup);
 
-      const tl = gsap.timeline();
-
-      tl.to(
-        materials,
-        {
-          opacity: 1,
-          duration: HERO_TIMING.razorFadeIn,
-          ease: HERO_EASE.materialFade,
-        },
-        HERO_TIMING.razorFadeStart
-      );
+      // paused: true + explicit play(0) — we build the timeline first then
+      // start it. Avoids any edge case where the timeline's auto-play kicks
+      // off before all tweens are appended (e.g. when the first tween's
+      // position is > 0 the playhead would otherwise have nothing to
+      // animate until that offset).
+      const tl = gsap.timeline({ paused: true });
 
       tl.to(
         titleSplit.chars,
@@ -127,6 +125,8 @@ export const useHeroTimeline = ({
         undefined,
         HERO_TIMING.freeMotionStart
       );
+
+      tl.play(0);
 
       return () => {
         tl.kill();

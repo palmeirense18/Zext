@@ -1,9 +1,9 @@
 'use client';
 
-// NOTE: This component currently loads salon_clippers.glb as the Hero focal
-// model (despite "Razor" naming, kept for legacy refs and timeline contracts).
-// Sobre's reappearing object lives separately in SobreRazor.tsx and continues
-// to load razor.glb.
+// NOTE: This component loads salon_clippers.glb as the global scissors model
+// (despite "Razor" naming, kept for legacy refs and timeline contracts).
+// razor.glb / SobreRazor were removed in Fix 3 — the page-global
+// ScissorsScene covers all sections via the scroll-driven travel.
 
 import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -11,9 +11,9 @@ import { type RefObject, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { ParallaxRef } from '@/hooks/useMouseParallax';
 import { FLOAT, PARALLAX, RAZOR_BASE_ROTATION, RAZOR_FINAL_POSE } from '@/lib/constants/hero';
+import { ensureGsapPlugins, gsap } from '@/lib/gsap';
 
 useGLTF.preload('/models/salon_clippers.glb');
-useGLTF.preload('/models/razor.glb');
 
 type StandardLikeMaterial = THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
 
@@ -33,10 +33,15 @@ const isStandardLike = (mat: THREE.Material | THREE.Material[]): mat is Standard
 const tuneMaterial = (mat: StandardLikeMaterial): StandardLikeMaterial => {
   mat.transparent = true;
   mat.opacity = 0;
+  // envMapIntensity calibrated for the directional-light rig + RoomEnv
+  // PMREM at intensity 0.9. Metals dropped from 1.6 → 0.8 because the
+  // bright PMREM ceiling was washing out the scissors to pure white in
+  // off-center poses (Sobre/Servicos/Contato). Non-metals dropped from
+  // 0.55 → 0.4 for matching tonal range.
   if (mat.metalness > 0.5) {
-    mat.envMapIntensity = 1.6;
+    mat.envMapIntensity = 0.8;
   } else {
-    mat.envMapIntensity = 0.55;
+    mat.envMapIntensity = 0.4;
     if (mat instanceof THREE.MeshPhysicalMaterial) {
       mat.clearcoat = 0.3;
       mat.clearcoatRoughness = 0.35;
@@ -106,19 +111,56 @@ export const Razor = ({
     return { cloned, materials };
   }, [scene]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: groupRef/floatGroupRef are read lazily inside dev-only getters on window.__scissors__, not at effect-run time — adding ref.current to the deps would be a mutable-ref anti-pattern.
   useEffect(() => {
     materialsRef.current = materials;
     onReadyRef.current();
 
+    // DEV-ONLY instrumentation. Lets the orchestrator inspect/tune scissors
+    // poses live via browser console without rebuilding. Example:
+    //   window.__scissors__.group.rotation.set(0, 0, -Math.PI/2)
+    //   window.__scissors__.group.rotation
+    if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
+      (window as unknown as { __scissors__?: unknown }).__scissors__ = {
+        get group() {
+          return groupRef.current;
+        },
+        get floatGroup() {
+          return floatGroupRef.current;
+        },
+        get materials() {
+          return materialsRef.current;
+        },
+        invalidate,
+      };
+    }
+
+    // Self-contained fade-in. Lives here (not in useHeroTimeline) so it
+    // ALWAYS runs when Razor mounts — including the StrictMode double-
+    // mount in dev, where the previous Hero-driven fade-in animation
+    // would target now-stale materials and the scissors would stay at
+    // opacity 0 forever. By owning the fade locally, the materials are
+    // guaranteed to reach opacity 1 right after mount.
+    ensureGsapPlugins();
+    const fade = gsap.to(materials, {
+      opacity: 1,
+      duration: 0.8,
+      ease: 'power2.out',
+      delay: 0.15,
+      overwrite: false,
+      onUpdate: () => invalidate(),
+    });
+
     return () => {
-      cloned.traverse((obj) => {
-        if (!(obj instanceof THREE.Mesh)) return;
-        obj.geometry?.dispose();
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        for (const m of mats) m?.dispose?.();
-      });
+      fade.kill();
+      // NOTE: previously this cleanup disposed geometry+material refs,
+      // but THREE.Object3D.clone() SHARES those by reference with the
+      // cached GLTF scene from useGLTF, so disposing them broke the
+      // next mount (StrictMode/HMR) by leaving disposed GPU resources
+      // attached to the new instance. Let GC + useGLTF.cache.clear()
+      // handle teardown when the GLTF itself unloads.
     };
-  }, [cloned, materials, materialsRef]);
+  }, [materials, materialsRef, invalidate]);
 
   useEffect(() => {
     const canvas = gl.domElement;
@@ -140,24 +182,32 @@ export const Razor = ({
   useFrame((state) => {
     if (!visibleRef.current) return;
     const floatGroup = floatGroupRef.current;
-    if (floatGroup && freeMotionRef.current) {
-      const elapsed = state.clock.elapsedTime;
-      floatGroup.position.y =
-        Math.sin(elapsed * FLOAT.frequencyHz * Math.PI * 2) * FLOAT.amplitudeY;
+    if (!floatGroup || !freeMotionRef.current) return;
+    // Only when freeMotion is active (Hero + idle dwell) do we mutate the
+    // float pose and request another frame. During scroll-driven travel
+    // (freeMotion=false), the timeline's onUpdate invalidates explicitly,
+    // so this loop stays quiet and the canvas idles instead of burning
+    // GPU on every frame.
+    const elapsed = state.clock.elapsedTime;
+    floatGroup.position.y = Math.sin(elapsed * FLOAT.frequencyHz * Math.PI * 2) * FLOAT.amplitudeY;
 
-      const target = parallaxRef.current;
-      const targetRotY = target.x * PARALLAX.rotationYRange;
-      const targetRotX = target.y * PARALLAX.rotationXRange;
-      floatGroup.rotation.y += (targetRotY - floatGroup.rotation.y) * PARALLAX.lerp;
-      floatGroup.rotation.x += (targetRotX - floatGroup.rotation.x) * PARALLAX.lerp;
-    }
+    const target = parallaxRef.current;
+    const targetRotY = target.x * PARALLAX.rotationYRange;
+    const targetRotX = target.y * PARALLAX.rotationXRange;
+    floatGroup.rotation.y += (targetRotY - floatGroup.rotation.y) * PARALLAX.lerp;
+    floatGroup.rotation.x += (targetRotX - floatGroup.rotation.x) * PARALLAX.lerp;
     invalidate();
   });
 
   return (
     <group
       ref={groupRef}
-      position={[0, RAZOR_FINAL_POSE.positionY, 0]}
+      position={[RAZOR_FINAL_POSE.positionX, RAZOR_FINAL_POSE.positionY, 0]}
+      rotation={[
+        RAZOR_FINAL_POSE.rotationX,
+        RAZOR_FINAL_POSE.rotationY,
+        RAZOR_FINAL_POSE.rotationZ,
+      ]}
       scale={RAZOR_FINAL_POSE.scale}
     >
       <group ref={floatGroupRef}>

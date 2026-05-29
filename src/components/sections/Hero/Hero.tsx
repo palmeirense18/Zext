@@ -1,99 +1,70 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
-import type * as THREE from 'three';
-import { useGPUTier } from '@/hooks/useGPUTier';
+import { useRef, useSyncExternalStore } from 'react';
 import { useHeroScrollTransition } from '@/hooks/useHeroScrollTransition';
 import { useHeroTimeline } from '@/hooks/useHeroTimeline';
-import { useIsFinePointer } from '@/hooks/useIsFinePointer';
-import { useMouseParallax } from '@/hooks/useMouseParallax';
-import { useOrientationParallax } from '@/hooks/useOrientationParallax';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import {
+  scissorsFreeMotionRef,
+  scissorsGroupRef,
+  scissorsMaterialsRef,
+  scissorsReady,
+} from '@/lib/scissors/refs';
 import { HeroOverlay } from './HeroOverlay';
 
-const HeroCanvas = dynamic(() => import('./HeroCanvas'), {
-  ssr: false,
-  loading: () => null,
-});
+const subscribeReady = scissorsReady.subscribe;
+const getReady = scissorsReady.get;
+const getReadyServer = (): boolean => false;
 
-const useIsMobile = (): boolean => {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    setIsMobile(mq.matches);
-    const handler = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-  return isMobile;
-};
-
+/**
+ * Hero — overlay-only after the scissors-travel refactor. The scissors lives
+ * in the page-global <ScissorsScene/> (mounted by app/layout.tsx). This
+ * section keeps:
+ *   - the pin + content fade scroll transition (useHeroScrollTransition)
+ *   - the reveal animation that fades-in the scissors materials and the
+ *     title/tagline (useHeroTimeline) — wired to the shared singleton refs
+ *     so it animates the same group the travel timeline does.
+ *
+ * Parallax (mouse / device orientation) now lives inside ScissorsScene
+ * because the canvas is global; the freeMotion gate still belongs to Hero
+ * since the reveal is what "unlocks" the floating motion.
+ */
 export const Hero = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const razorGroupRef = useRef<THREE.Group>(null);
-  const razorMaterialsRef = useRef<(THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial)[]>([]);
-  const freeMotionRef = useRef(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
 
-  const tier = useGPUTier();
   const reducedMotion = useReducedMotion();
-  const isMobile = useIsMobile();
-  const isFinePointer = useIsFinePointer();
-  const mouseParallax = useMouseParallax(!reducedMotion && isFinePointer);
-  const orientationParallax = useOrientationParallax(!reducedMotion && !isFinePointer);
-  const parallaxRef = isFinePointer ? mouseParallax : orientationParallax;
-
-  const [razorReady, setRazorReady] = useState(false);
+  const ready = useSyncExternalStore(subscribeReady, getReady, getReadyServer);
 
   useHeroTimeline({
-    containerRef,
-    razorGroupRef,
-    razorMaterialsRef,
-    freeMotionRef,
+    containerRef: contentRef,
+    razorGroupRef: scissorsGroupRef,
+    razorMaterialsRef: scissorsMaterialsRef,
+    freeMotionRef: scissorsFreeMotionRef,
     titleRef,
     taglineRef,
-    ready: razorReady,
+    ready,
     reducedMotion,
   });
 
   useHeroScrollTransition({ containerRef, contentRef, reducedMotion });
-
-  // Prefetch the SobreRazor bundle during Hero idle so the Canvas + GLB
-  // decode happens off the critical path. razor.glb is already preloaded
-  // via Razor.tsx; this just lifts the JS module + scene processing.
-  useEffect(() => {
-    const prefetch = () => {
-      void import('@/components/sections/Sobre/SobreRazor');
-    };
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(prefetch, { timeout: 3000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const t = setTimeout(prefetch, 1500);
-    return () => clearTimeout(t);
-  }, []);
 
   return (
     <section
       ref={containerRef}
       data-section-theme="dark"
       data-no-contain
-      className="tech-grid tech-mesh-hero relative h-[100svh] w-full overflow-hidden bg-bg"
+      className="tech-grid tech-mesh-hero relative h-[100svh] w-full overflow-hidden"
       aria-label="Zext — Barbearia Americana"
     >
+      {/* Bg div removed: when this section is pinned (position:fixed via
+          ScrollTrigger), it creates a stacking context that traps the
+          z-index:-2 bg div ABOVE the page-global canvas (z=-1), painting
+          opaque black over the scissors. The body::before in globals.css
+          already provides the global black background — sufficient here. */}
       <div ref={contentRef} className="absolute inset-0">
-        <HeroCanvas
-          tier={tier}
-          isMobile={isMobile}
-          razorGroupRef={razorGroupRef}
-          razorMaterialsRef={razorMaterialsRef}
-          freeMotionRef={freeMotionRef}
-          parallaxRef={parallaxRef}
-          onRazorReady={() => setRazorReady(true)}
-        />
         <HeroOverlay titleRef={titleRef} taglineRef={taglineRef} />
       </div>
     </section>

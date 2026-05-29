@@ -39,12 +39,20 @@ export const Sobre = () => {
       id="sobre"
       data-section-theme="light"
       aria-label="Sobre a Zext"
-      className="relative w-full bg-[var(--color-sobre-bg)] text-[var(--color-sobre-fg)]"
+      className="relative w-full text-[var(--color-sobre-fg)]"
       style={{
         paddingTop: 'clamp(6rem, 12vw, 12rem)',
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
+      {/* Section background lives at z-index -2 so the page-global scissors
+          (z=-1) renders BETWEEN this colored layer and the section content,
+          enabling the scroll-driven travel to be visible across sections. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'var(--color-sobre-bg)', zIndex: -2 }}
+      />
       <SobreIntro eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />
       <SobreStats statsRef={statsRef} />
       <div style={{ height: 'clamp(6rem, 12vw, 12rem)' }} aria-hidden />

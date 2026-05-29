@@ -1,18 +1,25 @@
 'use client';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { type RefObject, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 interface DustParticlesProps {
   count: number;
+  /**
+   * Optional gate — when provided and `.current` is false, the dust loop
+   * skips its frame update and stops invalidating. Used so the scroll-driven
+   * scissors travel (which sets freeMotion=false outside the Hero window)
+   * can pause the always-on demand render and free up GPU during scroll.
+   */
+  activeRef?: RefObject<boolean>;
 }
 
 const SPREAD_X = 12;
 const SPREAD_Y = 10;
 const SPREAD_Z = 6;
 
-export const DustParticles = ({ count }: DustParticlesProps) => {
+export const DustParticles = ({ count, activeRef }: DustParticlesProps) => {
   const pointsRef = useRef<THREE.Points>(null);
   const invalidate = useThree((state) => state.invalidate);
   const gl = useThree((state) => state.gl);
@@ -49,6 +56,7 @@ export const DustParticles = ({ count }: DustParticlesProps) => {
 
   useFrame((_, delta) => {
     if (!visibleRef.current) return;
+    if (activeRef && !activeRef.current) return;
     const points = pointsRef.current;
     if (!points) return;
     const attr = points.geometry.attributes.position as THREE.BufferAttribute;

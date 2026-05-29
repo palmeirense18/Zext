@@ -36,12 +36,27 @@ export const Servicos = () => {
       aria-label="Serviços da Zext"
       className="tech-grid-warm relative w-full"
       style={{
-        background: 'var(--color-servicos-bg)',
         color: 'var(--color-servicos-fg)',
         paddingTop: 'clamp(6rem, 12vw, 12rem)',
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
+      {/* Section background at z=-2 so the global scissors (z=-1) is
+          visible between this layer and section content. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'var(--color-servicos-bg)', zIndex: -2 }}
+      />
+      {/* Scissors anchor — right side of the section, vertically centered;
+          the services table occupies the left half so the right is empty
+          space the scissors can sit in. */}
+      <span
+        aria-hidden
+        data-scissors-anchor="servicos"
+        className="pointer-events-none absolute"
+        style={{ left: '75%', top: '50%', width: 0, height: 0 }}
+      />
       <ServicosHeader eyebrowRef={eyebrowRef} titleRef={titleRef} bodyRef={bodyRef} />
       <div style={{ height: 'clamp(3rem, 6vw, 6rem)' }} aria-hidden />
       <ServicosCard cardRef={cardRef} itemsRef={itemsRef} linkTrackRef={linkTrackRef} />

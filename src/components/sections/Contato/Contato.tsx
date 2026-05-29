@@ -31,12 +31,19 @@ export const Contato = () => {
       aria-label="Contato com a Zext"
       className="tech-grid-warm tech-mesh-contato relative w-full"
       style={{
-        background: 'var(--color-contato-bg)',
         color: 'var(--color-contato-fg)',
         paddingTop: 'clamp(6rem, 12vw, 12rem)',
         paddingBottom: 'clamp(6rem, 12vw, 12rem)',
       }}
     >
+      {/* Section background at z=-2 — the scroll-driven scissors (z=-1)
+          paints between this layer and the CTA buttons so it lands
+          visually behind the "Agendar online" button at scroll 100%. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'var(--color-contato-bg)', zIndex: -2 }}
+      />
       <div
         className="mx-auto w-full"
         style={{

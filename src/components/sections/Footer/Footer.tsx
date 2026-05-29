@@ -18,11 +18,18 @@ export const Footer = () => {
       ref={containerRef}
       data-section-theme="dark"
       className="relative w-full"
-      style={{
-        background: 'var(--color-contato-bg)',
-        color: 'var(--color-contato-fg)',
-      }}
+      style={{ color: 'var(--color-contato-fg)' }}
     >
+      {/* Section background at z=-2 so the page-global scissors (z=-1)
+          remains visible across the footer area too. Matches the pattern
+          used by Sobre/Servicos/Trabalhos/Contato. Without this, the
+          opaque footer would cover the scissors at the bottom of the
+          scroll (where it's parked on the Contato anchor). */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'var(--color-contato-bg)', zIndex: -2 }}
+      />
       <FooterWordmark wordmarkRef={wordmarkRef} />
       <FooterRow borderRef={borderRef} rowItemsRef={rowItemsRef} />
     </footer>
